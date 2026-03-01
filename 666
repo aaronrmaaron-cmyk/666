@@ -1,0 +1,139 @@
+-- 🔥 INTRO HAK00R
+local introGui = Instance.new("ScreenGui", game.CoreGui)
+local frame = Instance.new("Frame", introGui)
+frame.Size = UDim2.new(1,0,1,0)
+frame.BackgroundColor3 = Color3.fromRGB(120,0,0)
+local txt = Instance.new("TextLabel", frame)
+txt.Size = UDim2.new(1,0,1,0)
+txt.BackgroundTransparency = 1
+txt.Text = "hak00r"
+txt.TextColor3 = Color3.fromRGB(255,255,255)
+txt.Font = Enum.Font.GothamBlack
+txt.TextScaled = true
+task.delay(2, function() introGui:Destroy() end)
+
+-- 🛠️ INITIALISATION ORION
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/DozeIsOkLol/UILibarySource/refs/heads/main/Orion"))()
+local Window = OrionLib:MakeWindow({Name = "hak00r", HidePremium = false, SaveConfig = true, ConfigFolder = "hak00r"})
+
+-- 🎯 AIMBOT & ESP
+local AimbotTab = Window:MakeTab({Name="🎯 Aimbot & ESP",Icon="rbxassetid://4483345998"})
+
+AimbotTab:AddToggle({Name="ESP Joueurs (Noms/Lignes)",Default=false,Callback=function(v)
+    if v then loadstring(game:HttpGet("https://raw.githubusercontent.com/Exunys/Exunys-ESP/main/src/ESP.lua"))() end
+end})
+
+AimbotTab:AddButton({Name="Syrex Aimbot",Callback=function() 
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Joshingtonn123/JoshScript/refs/heads/main/SyrexhubSniperOrDie"))() 
+end})
+
+-- ⚡ LE VRAI TP PLAYER (COLLE DERRIÈRE / INVISIBLE)
+AimbotTab:AddToggle({Name="TP Invisible Derrière (6s)", Default = false, Callback = function(state)
+    _G.TPLoop = state
+    local lp = game.Players.LocalPlayer
+    task.spawn(function()
+        while _G.TPLoop do
+            for _, plr in pairs(game.Players:GetPlayers()) do
+                if plr ~= lp and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") and _G.TPLoop then
+                    for _, v in pairs(lp.Character:GetChildren()) do
+                        if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then v.Transparency = 1 end
+                    end
+                    local startTime = tick()
+                    while tick() - startTime < 6 and _G.TPLoop and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") do
+                        lp.Character.HumanoidRootPart.CFrame = plr.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, 3)
+                        task.wait()
+                    end
+                end
+                if not _G.TPLoop then break end
+            end
+            task.wait(0.1)
+        end
+        if lp.Character then
+            for _, v in pairs(lp.Character:GetChildren()) do if v:IsA("BasePart") then v.Transparency = 0 end end
+        end
+    end)
+end})
+
+-- 🚪 BACKDOOR (HAK00R SS COMPLET)
+local BackdoorTab = Window:MakeTab({Name="🚪 Backdoor",Icon="rbxassetid://4483345998"})
+
+BackdoorTab:AddButton({Name="hak00r serverside",Callback=function()
+    local Players = game:GetService("Players")
+    local JointsService = game:GetService("JointsService")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local RunService = game:GetService("RunService")
+    local gui = Instance.new("ScreenGui", game.CoreGui)
+    gui.Name = "hak00rSSGui"
+    local Main = Instance.new("Frame", gui); Main.Size = UDim2.new(0, 700, 0, 400); Main.Position = UDim2.new(0, 60, 0, 80); Main.BackgroundColor3 = Color3.fromRGB(26, 12, 12); Main.Active = true; Main.Draggable = true; Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 16)
+    local function rgb(t) return Color3.fromHSV((t % 6) / 6, 0.7, 1) end
+    local MainStroke = Instance.new("UIStroke", Main); MainStroke.Thickness = 1.8; RunService.RenderStepped:Connect(function() MainStroke.Color = rgb(tick()) end)
+    local Top = Instance.new("Frame", Main); Top.Size = UDim2.new(1, 0, 0, 42); Top.BackgroundColor3 = Color3.fromRGB(45, 22, 22); Instance.new("UICorner", Top).CornerRadius = UDim.new(0, 16)
+    local Title = Instance.new("TextLabel", Top); Title.Size = UDim2.new(1, 0, 1, 0); Title.BackgroundTransparency = 1; Title.Text = "hak00rSS Private"; Title.Font = Enum.Font.Arcade; Title.TextSize = 22; Title.TextColor3 = Color3.fromRGB(255, 220, 220)
+    local Left = Instance.new("Frame", Main); Left.Size = UDim2.new(0, 350, 1, -108); Left.Position = UDim2.new(0, 10, 0, 52); Left.BackgroundColor3 = Color3.fromRGB(18, 8, 8); Instance.new("UICorner", Left)
+    local Right = Instance.new("Frame", Main); Right.Size = UDim2.new(0, 320, 1, -108); Right.Position = UDim2.new(1, -330, 0, 52); Right.BackgroundColor3 = Color3.fromRGB(18, 8, 8); Instance.new("UICorner", Right)
+    local Box = Instance.new("TextBox", Left); Box.Size = UDim2.new(1, -10, 1, -10); Box.Position = UDim2.new(0,5,0,5); Box.BackgroundTransparency = 1; Box.TextColor3 = Color3.fromRGB(255, 230, 230); Box.TextXAlignment = 0; Box.TextYAlignment = 0; Box.MultiLine = true; Box.ClearTextOnFocus = false; Box.Text = ""
+    local Scroll = Instance.new("ScrollingFrame", Right); Scroll.Size = UDim2.new(1, -10, 1, -10); Scroll.Position = UDim2.new(0,5,0,5); Scroll.BackgroundTransparency = 1; Scroll.CanvasSize = UDim2.new(0,0,0,800); Instance.new("UIListLayout", Scroll).Padding = UDim.new(0, 5)
+    
+    local function libB(n, t) local b = Instance.new("TextButton", Scroll); b.Size = UDim2.new(1, 0, 0, 30); b.Text = n; b.BackgroundColor3 = Color3.fromRGB(85, 40, 40); b.TextColor3 = Color3.fromRGB(255,255,255); b.MouseButton1Click:Connect(function() Box.Text = t end) end
+    libB("Pepsi Lol", 'require(113825094179678).pepsi("User")')
+    libB("SFv3 (OP)", 'require(132592022786319).SFV3PC("User")')
+    libB("GraySS", 'require(96970274891688):grayss("User")')
+    libB("hak00rSS", 'require(82885818246569).load("hak00rWaffless")')
+    libB("CatLoL", 'require(77579329778474).catlol("User")')
+    libB("Zazol GUI", 'require(-0x5d589be2f283*0x1+-0x1cb1c0db1*0x5a69+0x155e09df32215):zazol("User")')
+
+    local function aB(t, x) local b = Instance.new("TextButton", Main); b.Size = UDim2.new(0, 160, 0, 36); b.Position = UDim2.new(0, x, 1, -46); b.Text = t; b.BackgroundColor3 = Color3.fromRGB(85, 40, 40); b.TextColor3 = Color3.fromRGB(255,255,255); Instance.new("UICorner", b); return b end
+    local Inject = aB("Inject", 10); local Execute = aB("Execute", 180); local Clear = aB("Clear", 350); local Client = aB("Client", 520)
+    
+    Clear.MouseButton1Click:Connect(function() Box.Text = "" end)
+    Execute.MouseButton1Click:Connect(function() if JointsService:FindFirstChild("_FEBYPASS32") then JointsService._FEBYPASS32:FireServer(Box.Text) end end)
+    Inject.MouseButton1Click:Connect(function()
+        for _,v in pairs(ReplicatedStorage:GetDescendants()) do
+            if v:IsA("RemoteEvent") then pcall(function() v:FireServer([[if not game:GetService("JointsService"):FindFirstChild("_FEBYPASS32") then local e = Instance.new("RemoteEvent", game:GetService("JointsService")); e.Name = "_FEBYPASS32"; local l = require(13684410229); e.OnServerEvent:Connect(function(_,c) l(c)() end) end]]) end) end
+        end
+    end)
+end})
+
+BackdoorTab:AddButton({Name="Lalol Hub",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Lalol-hub-95745"))() end})
+BackdoorTab:AddButton({Name="TrowHack",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Trowscript-backdoor-63356"))() end})
+
+-- 🖥️ GUI
+local GuiTab = Window:MakeTab({Name="GUI 🖥️",Icon="rbxassetid://4483345998"})
+GuiTab:AddButton({Name="Tiger X Hub",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Tiger-hub-x-v4-42180"))() end})
+GuiTab:AddButton({Name="Ghost Hub",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Ghost-hub-key-bypass-123272"))() end})
+
+-- 🏡 BROOKHAVEN
+local BrookTab = Window:MakeTab({Name="Brookhaven 🏡",Icon="rbxassetid://4483345998"})
+BrookTab:AddButton({Name="Lyra Hub",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Brookhaven-RP-Lyra-Hub-Brookhaven-81184"))() end})
+BrookTab:AddButton({Name="JBrookMods",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Brookhaven-RP-JBrookMods-56926"))() end})
+BrookTab:AddButton({Name="Hexagon Hub",Callback=function() loadstring(game:HttpGet("https://raw.githubusercontent.com/nxvap/hexagon/refs/heads/main/brookhaven"))() end})
+
+-- 🌙 99 NUIT
+local NightTab = Window:MakeTab({Name="🌙 99 Nuit",Icon="rbxassetid://4483345998"})
+NightTab:AddButton({Name="99 Nuit Script",Callback=function() loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua",true))() end})
+
+-- 🧱 F3X
+local F3XTab = Window:MakeTab({Name="🧱 F3X",Icon="rbxassetid://4483345998"})
+F3XTab:AddButton({Name="F3X Violet Beast",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Reposted-Bliss-ultimate-f3x-gui-v5-87781"))() end})
+
+-- 🚔 PRISON LIFE
+local PrisonTab = Window:MakeTab({Name="🚔 Prison Life",Icon="rbxassetid://4483345998"})
+PrisonTab:AddButton({Name="Prison Life OP",Callback=function() loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/PrisonLife.lua"))() end})
+
+-- 🧠 BRAINROT
+local StealTab = Window:MakeTab({Name="🧠 Brainrot",Icon="rbxassetid://4483345998"})
+StealTab:AddButton({Name="gui steal à brainrot",Callback=function() loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/469095d9d52d9e123298c64aeb62005f.lua"))() end})
+
+-- 🔧 ADMIN
+local AdminTab = Window:MakeTab({Name="🔧 Admin",Icon="rbxassetid://4483345998"})
+AdminTab:AddButton({Name="Nameless Admin",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Nameless-admin-v250-script-87765"))() end})
+AdminTab:AddButton({Name="Quirky CMD",Callback=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-QuirkyCMD-FE-admin-26049"))() end})
+
+-- 📄 SITE & DISCORD
+local SiteTab = Window:MakeTab({Name="📄 Site Web",Icon="rbxassetid://6034287525"})
+SiteTab:AddButton({Name="Copier URL Site",Callback=function() setclipboard("https://aaronrmaaron-cmyk.github.io/index/") end})
+
+local DiscordTab = Window:MakeTab({Name="💬 Discord",Icon="rbxassetid://9056951434"})
+DiscordTab:AddButton({Name="Copier Discord",Callback=function() setclipboard("https://discord.gg/FaKezYbC7") end})
+
+OrionLib:Init()
